@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Posts</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: #eef2f7;
+            padding: 20px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .content {
+            padding: 12px;
+        }
+
+        .category {
+            font-size: 12px;
+            color: white;
+            background: dodgerblue;
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        .actions a {
+            margin-right: 10px;
+            font-size: 13px;
+            text-decoration: none;
+            color: dodgerblue;
+        }
+
+        select, button {
+            padding: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        h3 {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="top">
+    <a href="/create">➕ Create Post</a>
+
+    <!-- ✅ Dropdown Filter -->
+    <form method="get">
+        <select name="category">
+            <option value="">All Categories</option>
+            <option value="Tech">Tech</option>
+            <option value="Travel">Travel</option>
+            <option value="Food">Food</option>
+            <option value="Education">Education</option>
+            <option value="Lifestyle">Lifestyle</option>
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+</div>
+
+<!-- 🟢 DB POSTS -->
+<h3>🗂 Your Posts (DB)</h3>
+<div class="container">
+{% for post in db_posts %}
+    <div class="card">
+        <img src="https://picsum.photos/300/200?random={{ post.id }}">
+        <div class="content">
+
+            <div class="category">{{ post.category }}</div>
+
+            <b>{{ post.title }}</b>
+
+            <div class="actions">
+                <a href="/post/{{ post.id }}">View</a>
+                <a href="/edit/{{ post.id }}">Edit</a>
+                <a href="/delete/{{ post.id }}">Delete</a>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+<!-- 🔵 API POSTS -->
+<h3>🌐 API Posts (100)</h3>
+<div class="container">
+{% for post in api_posts %}
+    <div class="card">
+        <img src="https://picsum.photos/300/200?random={{ post.id }}">
+        <div class="content">
+
+            <!-- ✅ Show RANDOM CATEGORY -->
+            <div class="category">{{ post.category }}</div>
+
+            <b>{{ post.title }}</b>
+
+            <div class="actions">
+                <a href="/post/{{ post.id }}">View</a>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+</body>
+</html>

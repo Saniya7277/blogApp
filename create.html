@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Post</title>
+</head>
+<body>
+
+<h2>Create New Post</h2>
+
+<a href="/">⬅ Back</a>
+
+<form method="POST">
+    <br>
+
+    User ID:<br>
+    <input type="number" name="userId" required><br><br>
+
+    Title:<br>
+    <input type="text" name="title" required><br><br>
+
+    Category:<br>
+    <select name="category" required>
+        <option value="Tech">Tech</option>
+        <option value="Travel">Travel</option>
+        <option value="Food">Food</option>
+        <option value="Education">Education</option>
+        <option value="Lifestyle">Lifestyle</option>
+    </select><br><br>
+
+    Body:<br>
+    <textarea name="body" required></textarea><br><br>
+
+    <button type="submit">Create</button>
+</form>
+
+</body>
+</html>

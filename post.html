@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post</title>
+</head>
+<body>
+
+<a href="/">⬅ Back</a>
+
+<h2>{{ post.title }}</h2>
+
+<img src="https://picsum.photos/600/300?random={{ post.id }}" width="500">
+
+<p>{{ post.body }}</p>
+
+{% if source == "db" %}
+    <p><b>Category:</b> {{ post.category }}</p>
+{% endif %}
+
+{% if source == "api" %}
+<h3>💬 Comments</h3>
+{% for c in comments %}
+    <p><b>{{ c.email }}</b>: {{ c.body }}</p>
+{% endfor %}
+{% endif %}
+
+</body>
+</html>
